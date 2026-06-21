@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script>
+  (function(){
+    try{
+      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.setAttribute('data-theme', prefersDark ? 'dark' : 'light');
+    }catch(e){
+      document.documentElement.setAttribute('data-theme', 'light');
+    }
+  })();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ANZ Business Solution LTD — App Development</title>
+<meta name="description" content="ANZ Business Solution LTD is an App Development company building mobile applications from planning through to Play Store publishing and ongoing maintenance.">
+<link rel="icon" type="image/png" href="anz-logo.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  /* ============ TOKENS — ANZ brand (red / black / white, from logo) ============ */
+  :root{
+    --bg: #FFFFFF;
+    --bg-soft: #F2F2F5;
+    --dot-grid: radial-gradient(circle, rgba(21,22,26,0.08) 1px, transparent 1.5px);
+    --surface: #FFFFFF;
+    --surface-2: #F1F1F4;
+    --border: #E6E6EB;
+    --text: #15161A;
+    --text-muted: #5B5E68;
+    --text-faint: #9296A1;
+    --red: #ED204C;
+    --red-soft: rgba(237,32,76,0.09);
+    --ink: #15161A;
+    --ink-soft: rgba(21,22,26,0.06);
+    --dark-bg: #15161A;
+    --nav-bg: rgba(255,255,255,0.88);
+    --radius-sm: 8px;
+    --radius: 14px;
+    --radius-lg: 22px;
+    --maxw: 1180px;
+    --font-display: 'Space Grotesk', 'Segoe UI', sans-serif;
+    --font-body: 'IBM Plex Sans', 'Segoe UI', sans-serif;
+    --font-mono: 'IBM Plex Mono', 'Courier New', monospace;
+    --ease: cubic-bezier(.22,.61,.36,1);
+  }
+
+  :root[data-theme="dark"]{
+    --bg: #0E0F13;
+    --bg-soft: #16171D;
+    --dot-grid: radial-gradient(circle, rgba(255,255,255,0.07) 1px, transparent 1.5px);
+    --surface: #1B1C22;
+    --surface-2: #22232B;
+    --border: #2A2B33;
+    --text: #F1F1F4;
+    --text-muted: #9A9DA8;
+    --text-faint: #656872;
+    --red: #FF3D63;
+    --red-soft: rgba(255,61,99,0.14);
+    --ink: #F1F1F4;
+    --ink-soft: rgba(241,241,244,0.08);
+    --nav-bg: rgba(14,15,19,0.86);
+  }
+
+  *,*::before,*::after{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    *{ animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; }
+  }
+
+  body{
+    margin:0;
+    background-color:var(--bg);
+    background-image:var(--dot-grid);
+    background-size:26px 26px;
+    color:var(--text);
+    font-family:var(--font-body);
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    transition:background-color .35s var(--ease), color .35s var(--ease);
+  }
+
+  img,svg{ display:block; max-width:100%; }
+  a{ color:inherit; text-decoration:none; }
+  ul{ list-style:none; margin:0; padding:0; }
+  button{ font-family:inherit; cursor:pointer; }
+
+  h1,h2,h3,h4{
+    font-family:var(--font-display);
+    font-weight:600;
+    letter-spacing:-0.01em;
+    margin:0;
+  }
+
+  .eyebrow{
+    font-family:var(--font-mono);
+    font-size:12.5px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--red);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:14px;
+  }
+  .eyebrow::before{ content:""; width:18px; height:1px; background:var(--red); }
+
+  .wrap{ max-width:var(--maxw); margin:0 auto; padding:0 32px; }
+  @media (max-width: 640px){ .wrap{ padding:0 22px; } }
+
+  section{ position:relative; padding:118px 0; }
+  .section-soft{ background-color:var(--bg-soft); background-image:var(--dot-grid); background-size:26px 26px; }
+  @media (max-width: 760px){ section{ padding:80px 0; } }
+
+  .section-head{ max-width:660px; margin-bottom:56px; }
+  .section-head p{ color:var(--text-muted); font-size:17px; margin-top:14px; }
+  .section-head h2{ font-size:clamp(28px,3.6vw,42px); }
+
+  .btn{
+    display:inline-flex; align-items:center; gap:9px;
+    padding:14px 26px;
+    border-radius:100px;
+    font-family:var(--font-body);
+    font-weight:600;
+    font-size:15px;
+    border:1px solid transparent;
+    transition:transform .25s var(--ease), border-color .25s, background .25s, color .25s;
+  }
+  .btn:active{ transform:scale(0.97); }
+  .btn-primary{ background:var(--red); color:#fff; }
+  .btn-primary:hover{ background:#d61443; transform:translateY(-2px); }
+  .btn-ghost{ border-color:var(--border); color:var(--text); }
+  .btn-ghost:hover{ border-color:var(--ink); transform:translateY(-2px); }
+
+  .reveal{ opacity:0; transform:translateY(22px); transition:opacity .7s var(--ease), transform .7s var(--ease); }
+  .reveal.is-visible{ opacity:1; transform:translateY(0); }
+
+  /* ============ TOP PROGRESS BAR ============ */
+  .progress-rail{
+    position:fixed; top:0; left:0; height:2px; width:0%;
+    background:var(--red);
+    z-index:300;
+    transition:width .08s linear;
+  }
+
+  /* ============ PIPELINE RAIL (desktop) ============ */
+  .pipeline{
+    position:fixed; left:38px; top:50%; transform:translateY(-50%);
+    z-index:120;
+    display:flex; flex-direction:column; align-items:flex-start; gap:0;
+  }
+  .pipeline::before{
+    content:""; position:absolute; left:5px; top:6px; bottom:6px; width:1px; background:var(--border);
+  }
+  .pipeline-node{ display:flex; align-items:center; gap:12px; padding:11px 0; cursor:pointer; position:relative; }
+  .pipeline-dot{ width:11px; height:11px; border-radius:50%; background:var(--bg); border:1px solid var(--text-faint); transition:all .3s var(--ease); flex-shrink:0; }
+  .pipeline-label{ font-family:var(--font-mono); font-size:11.5px; color:var(--text-faint); white-space:nowrap; opacity:0; transform:translateX(-6px); transition:all .3s var(--ease); }
+  .pipeline-node:hover .pipeline-label{ opacity:1; transform:translateX(0); color:var(--text-muted); }
+  .pipeline-node.active .pipeline-dot{ background:var(--red); border-color:var(--red); box-shadow:0 0 0 4px var(--red-soft); }
+  .pipeline-node.active .pipeline-label{ opacity:1; transform:translateX(0); color:var(--text); }
+  @media (max-width: 1180px){ .pipeline{ display:none; } }
+
+  /* ============ NAV ============ */
+  .nav{ position:sticky; top:0; z-index:200; background:var(--nav-bg); backdrop-filter:blur(10px); border-bottom:1px solid var(--border); transition:background-color .35s var(--ease); }
+  .nav-inner{ max-width:var(--maxw); margin:0 auto; padding:14px 32px; display:flex; align-items:center; justify-content:space-between; }
+  .brand{ display:flex; align-items:center; gap:11px; }
+  .brand img{ height:26px; width:auto; display:block; }
+  .logo-plate{ display:inline-flex; align-items:center; background:#fff; padding:6px 9px; border-radius:9px; flex-shrink:0; }
+  .brand .bname{ font-family:var(--font-display); font-weight:600; font-size:15.5px; line-height:1.25; }
+  .brand .bname small{ display:block; font-family:var(--font-mono); font-weight:400; font-size:10.5px; letter-spacing:0.08em; color:var(--text-faint); }
+
+  .nav-links{ display:flex; align-items:center; gap:30px; }
+  .nav-links a{ font-size:14.5px; color:var(--text-muted); font-weight:500; position:relative; padding:4px 0; transition:color .2s; }
+  .nav-links a:hover{ color:var(--text); }
+  .nav-links a::after{ content:""; position:absolute; left:0; bottom:-2px; width:0; height:1px; background:var(--red); transition:width .25s var(--ease); }
+  .nav-links a:hover::after{ width:100%; }
+  .nav-cta{ display:flex; align-items:center; gap:18px; }
+  .nav-burger{ display:none; background:none; border:none; padding:6px; color:var(--text); }
+  .theme-toggle{ display:flex; align-items:center; justify-content:center; width:38px; height:38px; border-radius:50%; border:1px solid var(--border); background:none; color:var(--text-muted); flex-shrink:0; transition:all .2s; }
+  .theme-toggle:hover{ border-color:var(--red); color:var(--red); }
+  .theme-toggle .icon-sun{ display:none; }
+  .theme-toggle .icon-moon{ display:block; }
+  :root[data-theme="dark"] .theme-toggle .icon-sun{ display:block; }
+  :root[data-theme="dark"] .theme-toggle .icon-moon{ display:none; }
+  @media (max-width: 920px){ .nav-links{ display:none; } .nav-burger{ display:flex; } }
+
+  .mobile-menu{ display:none; flex-direction:column; gap:2px; background:var(--bg-soft); border-bottom:1px solid var(--border); padding:8px 22px 20px; }
+  .mobile-menu.open{ display:flex; }
+  .mobile-menu a{ padding:13px 4px; font-size:15.5px; color:var(--text-muted); border-bottom:1px solid var(--border); }
+  .mobile-menu a:last-child{ border-bottom:none; }
+
+  /* ============ HERO ============ */
+  .hero{ padding-top:38px; padding-bottom:84px; overflow:hidden; position:relative; background:
+      radial-gradient(ellipse 800px 500px at 90% -10%, rgba(237,32,76,0.14), transparent 62%),
+      radial-gradient(ellipse 620px 420px at -8% 105%, rgba(21,22,26,0.06), transparent 60%),
+      var(--dot-grid),
+      var(--bg);
+    background-size:auto,auto,26px 26px,auto;
+    transition:background-color .35s var(--ease);
+  }
+  :root[data-theme="dark"] .hero{ background:
+      radial-gradient(ellipse 800px 500px at 90% -10%, rgba(255,61,99,0.22), transparent 62%),
+      radial-gradient(ellipse 620px 420px at -8% 105%, rgba(255,255,255,0.05), transparent 60%),
+      var(--dot-grid),
+      var(--bg);
+    background-size:auto,auto,26px 26px,auto;
+  }
+  .hero-bg{ position:absolute; top:-90px; right:-180px; width:760px; height:760px; z-index:0; pointer-events:none; }
+  .hero-grid{ position:relative; z-index:1; display:grid; grid-template-columns:1.05fr 0.95fr; gap:64px; align-items:center; }
+  @media (max-width: 920px){ .hero-grid{ grid-template-columns:1fr; gap:48px; } }
+  .hero-badge{ display:inline-flex; align-items:center; gap:9px; background:var(--red); border:1px solid var(--red); border-radius:100px; padding:8px 18px 8px 14px; margin-bottom:24px; font-family:var(--font-mono); font-size:12px; letter-spacing:0.1em; text-transform:uppercase; color:#fff; box-shadow:0 10px 26px -10px rgba(237,32,76,0.55); }
+  .hero-badge .live-dot{ width:7px; height:7px; border-radius:50%; background:#fff; flex-shrink:0; animation:pulseDot 1.8s ease-in-out infinite; }
+  @keyframes pulseDot{ 0%,100%{ box-shadow:0 0 0 0 rgba(237,32,76,0.45); } 50%{ box-shadow:0 0 0 5px rgba(237,32,76,0); } }
+  .hero h1{ font-size:clamp(30px,4vw,48px); line-height:1.15; max-width:560px; }
+  .hero h1 .hl{ color:var(--red); text-decoration:underline; text-decoration-color:rgba(237,32,76,0.32); text-decoration-thickness:4px; text-underline-offset:8px; }
+  .hero-tagline{ font-family:var(--font-mono); font-size:13px; color:var(--text-faint); margin-top:18px; letter-spacing:0.02em; }
+  .hero-sub{ color:var(--text-muted); font-size:17.5px; max-width:480px; margin:18px 0 34px; }
+  .hero-actions{ display:flex; gap:16px; flex-wrap:wrap; }
+  .hero-stats{ display:flex; flex-wrap:wrap; gap:0; margin-top:44px; padding-top:28px; border-top:1px solid var(--border); }
+  .hero-stat{ padding-right:30px; margin-right:30px; border-right:1px solid var(--border); }
+  .hero-stat:last-child{ border-right:none; margin-right:0; padding-right:0; }
+  .hero-stat .num{ font-family:var(--font-display); font-weight:700; font-size:28px; color:var(--text); line-height:1; }
+  .hero-stat .num .accent{ color:var(--red); }
+  .hero-stat .lbl{ font-family:var(--font-mono); font-size:10.5px; color:var(--text-faint); margin-top:7px; text-transform:uppercase; letter-spacing:0.05em; }
+  @media (max-width: 480px){ .hero-stat{ padding-right:18px; margin-right:18px; } .hero-stat .num{ font-size:23px; } }
+
+  .terminal{ background:var(--dark-bg); border-radius:var(--radius); overflow:hidden; position:relative; box-shadow:0 45px 100px -25px rgba(237,32,76,0.42), 0 18px 50px -20px rgba(21,22,26,0.45); }
+  .terminal::before{ content:""; position:absolute; top:0; left:0; right:0; height:3px; background:linear-gradient(90deg,var(--red),#ff5c80,var(--red)); }
+  .terminal-bar{ display:flex; align-items:center; gap:8px; padding:13px 16px; background:#1d1e24; user-select:none; -webkit-user-select:none; }
+  .terminal-bar span{ width:9px; height:9px; border-radius:50%; background:#34353d; flex-shrink:0; }
+  .terminal-live{ width:7px; height:7px; border-radius:50%; background:var(--red); flex-shrink:0; margin-left:auto; animation:pulseDot 1.8s ease-in-out infinite; }
+  .terminal-body{ padding:22px 20px 26px; font-family:var(--font-mono); font-size:13.5px; line-height:1.9; min-height:190px; color:#cfd1d6; }
+  .terminal-body .prompt{ color:#ff5c80; }
+  .terminal-body .out{ color:#9a9ca4; }
+  .terminal-body .ok{ color:#ff5c80; }
+  .caret{ display:inline-block; width:7px; height:14px; background:#cfd1d6; margin-left:2px; vertical-align:middle; animation:blink 1s step-end infinite; }
+  @keyframes blink{ 50%{ opacity:0; } }
+
+  /* ============ ABOUT (tabs) ============ */
+  .about-grid{ display:grid; grid-template-columns:0.9fr 1.1fr; gap:60px; }
+  @media (max-width: 920px){ .about-grid{ grid-template-columns:1fr; gap:36px; } }
+  .tabs{ display:flex; flex-direction:column; gap:6px; }
+  .tab-btn{ text-align:left; background:none; border:1px solid var(--border); border-radius:var(--radius-sm); padding:18px 20px; color:var(--text-muted); transition:all .25s var(--ease); }
+  .tab-btn .tt{ display:block; font-family:var(--font-display); font-weight:600; font-size:16.5px; color:var(--text); margin-bottom:4px; }
+  .tab-btn .ts{ font-size:13.5px; color:var(--text-faint); }
+  .tab-btn.active{ border-color:var(--red); background:var(--red-soft); }
+  .tab-btn.active .tt{ color:var(--red); }
+  .tab-panel{ display:none; }
+  .tab-panel.active{ display:block; }
+  .tab-panel p{ color:var(--text-muted); font-size:16px; margin:0 0 18px; }
+  .tab-tagline{ font-family:var(--font-display); font-size:18px; color:var(--text); margin:0 0 16px; }
+
+  .stack-chips{ display:flex; flex-wrap:wrap; gap:9px; margin-top:6px; }
+  .chip{ font-family:var(--font-mono); font-size:12.5px; border:1px solid var(--border); border-radius:100px; padding:7px 14px; color:var(--text-muted); }
+
+  /* ============ DEVELOPMENT STRATEGY (accordion) ============ */
+  .strategy-list{ border-top:1px solid var(--border); }
+  .strategy-item{ border-bottom:1px solid var(--border); }
+  .strategy-head{ width:100%; display:flex; align-items:center; gap:22px; padding:24px 4px; background:none; border:none; text-align:left; }
+  .strategy-num{ font-family:var(--font-mono); font-size:13px; color:var(--red); flex-shrink:0; width:28px; }
+  .strategy-title{ font-family:var(--font-display); font-weight:600; font-size:18px; flex:1; }
+  .strategy-plus{ width:22px; height:22px; flex-shrink:0; position:relative; color:var(--text-faint); transition:transform .3s var(--ease); }
+  .strategy-item.open .strategy-plus{ transform:rotate(45deg); color:var(--red); }
+  .strategy-body{ max-height:0; overflow:hidden; transition:max-height .4s var(--ease); }
+  .strategy-item.open .strategy-body{ max-height:260px; }
+  .strategy-body-inner{ padding:0 4px 26px 50px; color:var(--text-muted); font-size:15px; }
+  .strategy-body-inner ul{ margin-top:10px; }
+  .strategy-body-inner li{ position:relative; padding-left:16px; margin-bottom:6px; font-size:14px; }
+  .strategy-body-inner li::before{ content:""; position:absolute; left:0; top:9px; width:5px; height:5px; border-radius:50%; background:var(--red); }
+
+  /* ============ SERVICES ============ */
+  .services-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+  @media (max-width: 880px){ .services-grid{ grid-template-columns:1fr; } }
+  .service-card{ background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:32px 28px; transition:border-color .3s, transform .3s var(--ease); }
+  .service-card:hover{ border-color:var(--red); transform:translateY(-4px); }
+  .icon-badge{ width:46px; height:46px; border-radius:12px; display:flex; align-items:center; justify-content:center; background:var(--red-soft); color:var(--red); margin-bottom:20px; }
+  .service-card:nth-child(2) .icon-badge{ background:var(--ink-soft); color:var(--ink); }
+  .service-card h3{ font-size:19px; margin-bottom:10px; }
+  .service-card p{ color:var(--text-muted); font-size:14.8px; }
+
+  /* ============ APPS ============ */
+  .apps-note{ background:var(--red-soft); border:1px dashed var(--red); border-radius:var(--radius-sm); padding:14px 18px; font-size:13.5px; color:var(--text); margin-bottom:32px; }
+  .apps-note strong{ color:var(--red); }
+  .apps-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+  @media (max-width: 880px){ .apps-grid{ grid-template-columns:1fr; } }
+  .app-card{ background:var(--surface); border:1px dashed var(--border); border-radius:var(--radius); padding:26px; text-align:left; transition:border-color .3s, transform .3s var(--ease); width:100%; }
+  .app-card:hover{ border-color:var(--red); border-style:solid; transform:translateY(-4px); }
+  .app-top{ display:flex; align-items:center; gap:14px; margin-bottom:18px; }
+  .app-mono{ width:50px; height:50px; border-radius:13px; display:flex; align-items:center; justify-content:center; font-family:var(--font-display); font-weight:700; font-size:17px; flex-shrink:0; background:var(--ink-soft); color:var(--text-faint); }
+  .app-card h3{ font-size:17px; color:var(--text-faint); }
+  .app-card .app-cat{ font-family:var(--font-mono); font-size:11.5px; color:var(--text-faint); margin-top:3px; }
+  .app-card .app-desc{ color:var(--text-muted); font-size:14px; margin:0 0 18px; }
+  .app-open{ display:flex; align-items:center; gap:8px; font-size:13.5px; font-weight:600; color:var(--red); }
+
+  .modal-backdrop{ position:fixed; inset:0; background:rgba(21,22,26,0.55); backdrop-filter:blur(4px); display:none; align-items:center; justify-content:center; z-index:400; padding:24px; }
+  .modal-backdrop.open{ display:flex; }
+  .modal{ background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-lg); max-width:480px; width:100%; padding:34px; position:relative; animation:modalIn .3s var(--ease); }
+  @keyframes modalIn{ from{ opacity:0; transform:translateY(16px) scale(0.98); } to{ opacity:1; transform:translateY(0) scale(1); } }
+  .modal-close{ position:absolute; top:18px; right:18px; background:none; border:none; color:var(--text-faint); padding:6px; }
+  .modal-close:hover{ color:var(--text); }
+  .modal-top{ display:flex; align-items:center; gap:16px; margin-bottom:22px; }
+  .modal-mono{ width:58px; height:58px; border-radius:15px; display:flex; align-items:center; justify-content:center; font-family:var(--font-display); font-weight:700; font-size:22px; flex-shrink:0; }
+  .modal h3{ font-size:20px; }
+  .modal .app-cat{ margin-top:3px; }
+  .modal-desc{ color:var(--text-muted); font-size:15px; line-height:1.7; margin-bottom:14px; }
+  .modal-meta{ display:flex; gap:18px; margin-bottom:26px; flex-wrap:wrap; }
+  .modal-meta div{ font-size:12px; }
+  .modal-meta .mk{ font-family:var(--font-mono); color:var(--text-faint); }
+  .modal-meta .mv{ color:var(--text); font-weight:600; margin-top:2px; }
+
+  /* ============ MISSION ============ */
+  .mission-statement{ font-family:var(--font-display); font-size:clamp(22px,2.8vw,30px); line-height:1.45; font-weight:500; max-width:780px; }
+  .mission-statement .accent{ color:var(--red); }
+  .values-row{ display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:56px; }
+  @media (max-width: 760px){ .values-row{ grid-template-columns:1fr; } }
+  .value-item{ border-top:2px solid var(--border); padding-top:20px; }
+  .value-item h4{ font-size:16px; margin:0 0 10px; font-family:var(--font-mono); text-transform:uppercase; letter-spacing:0.06em; color:var(--red); }
+  .value-item p{ color:var(--text-muted); font-size:14.5px; }
+
+  /* ============ CEO MESSAGE ============ */
+  .ceo{ background-color:var(--dark-bg); background-image:radial-gradient(circle, rgba(255,255,255,0.06) 1px, transparent 1.5px); background-size:26px 26px; color:#fff; padding:76px 0; }
+  .ceo .eyebrow{ color:#ff5c80; }
+  .ceo .eyebrow::before{ background:#ff5c80; }
+  .ceo-body{ max-width:680px; }
+  .ceo-quote-icon{ width:28px; height:28px; color:#ff5c80; opacity:0.85; margin-bottom:18px; }
+  .ceo-quote{ font-family:var(--font-body); font-size:15.5px; line-height:1.9; font-weight:400; color:#9698a3; margin:0 0 16px; }
+  .ceo-quote strong{ color:#f1f1f4; font-weight:600; }
+  .ceo-attr-row{ display:flex; align-items:center; gap:12px; margin-top:30px; }
+  .ceo-avatar{ width:38px; height:38px; border-radius:50%; background:rgba(255,92,128,0.12); color:#ff5c80; display:flex; align-items:center; justify-content:center; font-family:var(--font-mono); font-size:11px; font-weight:600; flex-shrink:0; }
+  .ceo-attr{ margin:0; font-family:var(--font-mono); font-size:12.5px; color:#fff; }
+  .ceo-attr span{ display:block; color:#71737c; font-size:11.5px; margin-top:2px; }
+
+  /* ============ CONTACT ============ */
+  .contact-grid{ display:grid; grid-template-columns:1.1fr 0.9fr; gap:56px; }
+  @media (max-width: 920px){ .contact-grid{ grid-template-columns:1fr; gap:40px; } }
+  .field{ margin-bottom:18px; }
+  .field label{ display:block; font-size:13px; color:var(--text-muted); margin-bottom:8px; font-family:var(--font-mono); letter-spacing:0.03em; }
+  .field input, .field textarea{ width:100%; background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-sm); padding:13px 16px; color:var(--text); font-family:var(--font-body); font-size:14.5px; transition:border-color .2s, background-color .35s var(--ease); }
+  .field input:focus, .field textarea:focus{ outline:none; border-color:var(--red); }
+  .field textarea{ min-height:120px; resize:vertical; }
+  .form-note{ font-size:12.5px; color:var(--text-faint); margin-top:14px; line-height:1.6; }
+  #formStatus{ font-size:13.5px; color:var(--red); margin-top:14px; min-height:18px; }
+  input[type=text].hp, input[type=email].hp{ display:none; }
+
+  .contact-card{ background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:32px; }
+  .contact-row{ display:flex; gap:16px; padding:18px 0; border-bottom:1px solid var(--border); }
+  .contact-row:last-child{ border-bottom:none; }
+  .contact-row .icon-badge{ width:38px; height:38px; flex-shrink:0; margin-bottom:0; }
+  .contact-row .ck{ font-family:var(--font-mono); font-size:11.5px; color:var(--text-faint); margin-bottom:4px; }
+  .contact-row .cv{ font-size:14.5px; color:var(--text); }
+
+  /* ============ FOOTER ============ */
+  footer{ background-color:var(--dark-bg); background-image:radial-gradient(circle, rgba(255,255,255,0.05) 1px, transparent 1.5px); background-size:26px 26px; color:#fff; padding:64px 0 28px; }
+  .footer-grid{ display:grid; grid-template-columns:1.3fr 1fr 1fr 1fr; gap:40px; margin-bottom:56px; }
+  @media (max-width: 760px){ .footer-grid{ grid-template-columns:1fr 1fr; } }
+  @media (max-width: 480px){ .footer-grid{ grid-template-columns:1fr; } }
+  .footer-brand .brand img{ height:42px; }
+  .footer-brand p{ color:#9698a3; font-size:14px; margin-top:14px; max-width:260px; }
+  .footer-col .fc-title{ font-family:var(--font-mono); font-size:11.5px; letter-spacing:0.1em; text-transform:uppercase; color:#71737c; margin-bottom:16px; }
+  .footer-col a, .footer-col .fc-line{ display:block; color:#a7a9b3; font-size:14px; margin-bottom:11px; }
+  .footer-col a:hover{ color:#ff5c80; }
+  .footer-bottom{ display:flex; justify-content:space-between; align-items:center; padding-top:28px; border-top:1px solid rgba(255,255,255,0.1); flex-wrap:wrap; gap:14px; }
+  .footer-bottom p{ color:#71737c; font-size:13px; }
+  .footer-social{ display:flex; gap:14px; }
+  .footer-social a{ width:34px; height:34px; border:1px solid rgba(255,255,255,0.14); border-radius:50%; display:flex; align-items:center; justify-content:center; color:#a7a9b3; transition:all .2s; }
+  .footer-social a:hover{ border-color:#ff5c80; color:#ff5c80; }
+
+  .icon{ width:22px; height:22px; }
+  .icon-sm{ width:17px; height:17px; }
+</style>
+</head>
+<body>
+
+<div class="progress-rail" id="progressRail"></div>
+
+<nav class="pipeline" id="pipeline">
+  <a class="pipeline-node" data-target="home"><span class="pipeline-dot"></span><span class="pipeline-label">01 Home</span></a>
+  <a class="pipeline-node" data-target="about"><span class="pipeline-dot"></span><span class="pipeline-label">02 About</span></a>
+  <a class="pipeline-node" data-target="strategy"><span class="pipeline-dot"></span><span class="pipeline-label">03 Strategy</span></a>
+  <a class="pipeline-node" data-target="services"><span class="pipeline-dot"></span><span class="pipeline-label">04 Services</span></a>
+  <a class="pipeline-node" data-target="apps"><span class="pipeline-dot"></span><span class="pipeline-label">05 Apps</span></a>
+  <a class="pipeline-node" data-target="mission"><span class="pipeline-dot"></span><span class="pipeline-label">06 Mission</span></a>
+  <a class="pipeline-node" data-target="contact"><span class="pipeline-dot"></span><span class="pipeline-label">07 Contact</span></a>
+</nav>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a href="#home" class="brand">
+      <span class="logo-plate"><img src="anz-logo.png" alt="ANZ Business Solution LTD logo"></span>
+      <span class="bname">ANZ Business<br>Solution LTD<small>APP DEVELOPMENT</small></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#strategy">Strategy</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#apps">Apps</a></li>
+      <li><a href="#mission">Mission</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-cta">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+        <svg class="icon-sm icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="4.5"/><line x1="12" y1="19.5" x2="12" y2="22"/><line x1="2" y1="12" x2="4.5" y2="12"/><line x1="19.5" y1="12" x2="22" y2="12"/><line x1="4.9" y1="4.9" x2="6.6" y2="6.6"/><line x1="17.4" y1="17.4" x2="19.1" y2="19.1"/><line x1="4.9" y1="19.1" x2="6.6" y2="17.4"/><line x1="17.4" y1="6.6" x2="19.1" y2="4.9"/></svg>
+        <svg class="icon-sm icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 14.5A8.5 8.5 0 1110 3.2 6.8 6.8 0 0020 14.5z"/></svg>
+      </button>
+      <a href="#contact" class="btn btn-primary" style="padding:10px 22px; font-size:13.5px;">Get in touch</a>
+      <button class="nav-burger" id="burgerBtn" aria-label="Open menu">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#about">About</a>
+    <a href="#strategy">Strategy</a>
+    <a href="#services">Services</a>
+    <a href="#apps">Apps</a>
+    <a href="#mission">Mission</a>
+    <a href="#contact">Contact</a>
+  </div>
+</header>
+
+<main>
+
+  <!-- ============ HERO ============ -->
+  <section id="home" class="hero">
+    <svg class="hero-bg" viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+      <g stroke="var(--ink)" stroke-width="20" stroke-linecap="round" opacity="0.1">
+        <line x1="-20" y1="440" x2="440" y2="-20"/>
+        <line x1="30" y1="500" x2="500" y2="30"/>
+      </g>
+      <g stroke="var(--red)" stroke-width="24" stroke-linecap="round" opacity="0.3">
+        <line x1="100" y1="500" x2="500" y2="100"/>
+      </g>
+      <g stroke="var(--red)" stroke-width="9" stroke-linecap="round" opacity="0.18">
+        <line x1="160" y1="500" x2="500" y2="160"/>
+      </g>
+    </svg>
+    <div class="wrap hero-grid">
+      <div>
+        <span class="hero-badge"><span class="live-dot"></span>ANZ Business Solution LTD — App Development</span>
+        <h1>An <span class="hl">App Development</span> company built for how modern products actually ship.</h1>
+        <p class="hero-sub">ANZ Business Solution LTD is an advanced and instrumental app development company, built to address the changing requirements of the modern era — from first sketch to a published app on the Play Store.</p>
+        <div class="hero-actions">
+          <a href="#strategy" class="btn btn-primary">Our development strategy</a>
+          <a href="#contact" class="btn btn-ghost">Start a project</a>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat"><div class="num"><span class="accent">+</span>12</div><div class="lbl">Apps Shipped</div></div>
+          <div class="hero-stat"><div class="num">100<span class="accent">%</span></div><div class="lbl">Launched to Production</div></div>
+          <div class="hero-stat"><div class="num">7</div><div class="lbl">Stage Build Process</div></div>
+        </div>
+      </div>
+      <div>
+        <div class="terminal">
+          <div class="terminal-bar">
+            <span></span><span></span><span></span>
+            <span class="terminal-live"></span>
+          </div>
+          <div class="terminal-body" id="terminalBody"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section id="about" class="section-soft">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">About Us</p>
+        <h2>The ANZ Business Solution LTD squad.</h2>
+      </div>
+
+      <div class="about-grid reveal">
+        <div class="tabs">
+          <button class="tab-btn active" data-tab="what">
+            <span class="tt">Who we are</span>
+            <span class="ts">Founded January 2025</span>
+          </button>
+          <button class="tab-btn" data-tab="how">
+            <span class="tt">How we work</span>
+            <span class="ts">Seven stages, every project</span>
+          </button>
+          <button class="tab-btn" data-tab="who">
+            <span class="tt">Our motto</span>
+            <span class="ts">What we evolve toward</span>
+          </button>
+        </div>
+
+        <div class="tab-content">
+          <div class="tab-panel active" id="tab-what">
+            <p>ANZ Business Solution LTD is a leading mobile applications development company, founded in January 2025. Our main product is mobile apps, and our team is committed to developing apps that are innovative and progressive. In less than a year, we have made our mark on the market by developing some of the best apps.</p>
+          </div>
+          <div class="tab-panel" id="tab-how">
+            <p>Every project moves through the same seven defined stages — planning, system design, prototyping, development, quality assurance, publishing, and maintenance. The full breakdown is in our Development Strategy below.</p>
+            <div class="stack-chips">
+              <span class="chip">Front-End</span>
+              <span class="chip">Back-End</span>
+              <span class="chip">API &amp; Business Logic</span>
+              <span class="chip">QA</span>
+              <span class="chip">Admin Panel</span>
+              <span class="chip">Play Store Publishing</span>
+            </div>
+          </div>
+          <div class="tab-panel" id="tab-who">
+            <p class="tab-tagline">We evolve. We generate. We unfold.</p>
+            <p>That's the line the squad works by — every app we ship is a step past the last one. We're a small, hands-on team, and the people who scope a project are the same people who build it.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DEVELOPMENT STRATEGY ============ -->
+  <section id="strategy">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Development Strategy</p>
+        <h2>From planning to publishing.</h2>
+        <p>Every app moves through the same seven stages — tap any stage to read what happens there.</p>
+      </div>
+      <div class="strategy-list reveal" id="strategyList"></div>
+    </div>
+  </section>
+
+  <!-- ============ SERVICES ============ -->
+  <section id="services" class="section-soft">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Our Services</p>
+        <h2>What we build.</h2>
+      </div>
+      <div class="services-grid reveal">
+        <div class="service-card">
+          <div class="icon-badge">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="2" width="10" height="20" rx="2"/><line x1="11" y1="18" x2="13" y2="18"/></svg>
+          </div>
+          <h3>Mobile Application Development</h3>
+          <p>Creating software applications that run on a mobile device. A typical mobile application uses a network connection to work with remote computing resources, built across both front-end and back-end.</p>
+        </div>
+        <div class="service-card">
+          <div class="icon-badge">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 17l5-5-5-5"/><line x1="9" y1="19" x2="21" y2="19"/></svg>
+          </div>
+          <h3>UI/UX Designing</h3>
+          <p>Highly usable, intuitive interface design for every screen we build — kept brand-consistent across the full mobile experience.</p>
+        </div>
+        <div class="service-card">
+          <div class="icon-badge">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><polyline points="3 17 9 11 13 15 21 6"/><polyline points="14 6 21 6 21 13"/></svg>
+          </div>
+          <h3>ASO Optimization</h3>
+          <p>App Store Optimization — analyzing app store markets and trends to recommend improvements to listings, visibility, and store performance.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ APPS ============ -->
+  <section id="apps">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Our Apps</p>
+        <h2>Live on the Play Store.</h2>
+        <p>Tap any application to read what it does. Each one links through to its real Play Store listing.</p>
+      </div>
+      <div class="apps-note reveal"><strong>Placeholder content:</strong> the three cards below are examples only. Send over your real app names, descriptions, and Play Store links and these will be swapped in.</div>
+      <div class="apps-grid reveal" id="appsGrid"></div>
+    </div>
+  </section>
+
+  <!-- ============ MISSION ============ -->
+  <section id="mission" class="section-soft">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Mission</p>
+      </div>
+      <div class="reveal">
+        <p class="mission-statement">Our expedition is to develop the highest quality, <span class="accent">user-centric applications</span> — and to become the number one app development company globally.</p>
+        <div class="values-row">
+          <div class="value-item">
+            <h4>Our Expedition</h4>
+            <p>To develop the highest quality, user-centric applications and become the number one app development company globally.</p>
+          </div>
+          <div class="value-item">
+            <h4>Our Perception</h4>
+            <p>To be a standout among the most efficient and result-oriented app developers — building apps that are dynamic and competitive enough to represent our clients globally.</p>
+          </div>
+          <div class="value-item">
+            <h4>Our Contribution</h4>
+            <p>Helping people access present-day technology through apps that are helpful, time-saving, user-friendly, and innovative.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CEO MESSAGE ============ -->
+  <section class="ceo">
+    <div class="wrap">
+      <p class="eyebrow">Message from the CEO</p>
+      <div class="ceo-body">
+        <svg class="ceo-quote-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M9.5 7C6.5 8.4 5 10.6 5 13.5 5 16 6.8 18 9.2 18c1.9 0 3.3-1.4 3.3-3.2 0-1.7-1.2-3-2.9-3-.3 0-.6 0-.8.1.3-1.6 1.6-3 3.4-3.8L9.5 7zm9 0c-3 1.4-4.5 3.6-4.5 6.5 0 2.5 1.8 4.5 4.2 4.5 1.9 0 3.3-1.4 3.3-3.2 0-1.7-1.2-3-2.9-3-.3 0-.6 0-.8.1.3-1.6 1.6-3 3.4-3.8L18.5 7z"/></svg>
+        <p class="ceo-quote"><strong>We at ANZ Business Solution LTD are committed to securing the future through app development</strong>, specialised in building the best apps with the latest skills, experience, and a strong team. We promote business with a spirit that puts users' needs first, at all times — developing what customers need to realise the goals they have. As a result, we contribute to a more capable, connected society.</p>
+        <p class="ceo-quote">While improving our professional skills and learning new technology every day, we keep on challenging ourselves as a team to propose new advances in development. We provide high quality, user-friendly apps as our highlighted skill, and aim for global contribution.</p>
+        <div class="ceo-attr-row">
+          <div class="ceo-avatar">CEO</div>
+          <p class="ceo-attr">[Add CEO name]<span>ANZ Business Solution LTD</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Contact Us</p>
+        <h2>Tell us about your project.</h2>
+      </div>
+      <div class="contact-grid reveal">
+        <form id="contactForm" action="https://formsubmit.co/info@anzbusinesssolution.biz" method="POST">
+          <input type="hidden" name="_subject" value="New enquiry from anzbusinesssolution.biz">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off">
+
+          <div class="field">
+            <label for="cf-name">Name</label>
+            <input id="cf-name" name="Name" type="text" required placeholder="Your full name">
+          </div>
+          <div class="field">
+            <label for="cf-email">Email</label>
+            <input id="cf-email" name="Email" type="email" required placeholder="you@email.com">
+          </div>
+          <div class="field">
+            <label for="cf-msg">Message</label>
+            <textarea id="cf-msg" name="Message" required placeholder="What are you looking to build?"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Send message</button>
+          <div id="formStatus"></div>
+          <p class="form-note">This form delivers straight to info@anzbusinesssolution.biz via FormSubmit — no server needed. The very first message sent will trigger a one-time confirmation email from FormSubmit to that inbox; click the link in it to activate delivery.</p>
+        </form>
+
+        <div class="contact-card">
+          <div class="contact-row">
+            <div class="icon-badge">
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 10c0 6-9 12-9 12S3 16 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div><div class="ck">Address</div><div class="cv">224 Boughton Green Road, Northampton, NN2 7AF, United Kingdom</div></div>
+          </div>
+          <div class="contact-row">
+            <div class="icon-badge" style="background:var(--ink-soft); color:var(--ink);">
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg>
+            </div>
+            <div><div class="ck">Phone</div><div class="cv">+44 7450 375034</div></div>
+          </div>
+          <div class="contact-row">
+            <div class="icon-badge">
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+            </div>
+            <div><div class="ck">Email</div><div class="cv">info@anzbusinesssolution.biz</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#home" class="brand logo-plate" style="display:inline-flex;">
+          <img src="anz-logo.png" alt="ANZ Business Solution LTD logo">
+        </a>
+        <p>App development — from planning through to Play Store publishing and ongoing maintenance.</p>
+      </div>
+      <div class="footer-col">
+        <div class="fc-title">Company</div>
+        <a href="#about">About Us</a>
+        <a href="#mission">Mission</a>
+        <a href="#contact">Contact Us</a>
+        <a href="#" id="privacyLink">Privacy Policy</a>
+      </div>
+      <div class="footer-col">
+        <div class="fc-title">Services</div>
+        <a href="#services">Mobile Application Development</a>
+        <a href="#services">UI/UX Designing</a>
+        <a href="#services">ASO Optimization</a>
+      </div>
+      <div class="footer-col">
+        <div class="fc-title">Reach Us</div>
+        <span class="fc-line">224 Boughton Green Road, Northampton, NN2 7AF</span>
+        <span class="fc-line">+44 7450 375034</span>
+        <span class="fc-line">info@anzbusinesssolution.biz</span>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span id="year"></span> ANZ Business Solution LTD. All rights reserved.</p>
+      <div class="footer-social">
+        <a href="#" aria-label="LinkedIn"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="8" y1="10" x2="8" y2="17"/><circle cx="8" cy="7" r="0.6" fill="currentColor"/><path d="M12 17v-4.5c0-1.4 1-2.5 2.5-2.5s2.5 1.1 2.5 2.5V17"/></svg></a>
+        <a href="#" aria-label="GitHub"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2a10 10 0 00-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.1-1-1.4-1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.7.4-1.1.6-1.4-2.2-.2-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.2-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9 9 0 014.9 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.4.1 2.6.6.7 1 1.6 1 2.7 0 3.9-2.4 4.8-4.6 5 .3.3.6.9.6 1.9v2.8c0 .3.2.6.7.5A10 10 0 0012 2z"/></svg></a>
+        <a href="#" aria-label="Email"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ APP MODAL ============ -->
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal">
+    <button class="modal-close" id="modalClose" aria-label="Close">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>
+    </button>
+    <div class="modal-top">
+      <div class="modal-mono" id="modalMono"></div>
+      <div>
+        <h3 id="modalName"></h3>
+        <div class="app-cat" id="modalCat"></div>
+      </div>
+    </div>
+    <p class="modal-desc" id="modalDesc"></p>
+    <div class="modal-meta">
+      <div><div class="mk">CATEGORY</div><div class="mv" id="modalMetaCat"></div></div>
+      <div><div class="mk">PLATFORM</div><div class="mv">Android</div></div>
+      <div><div class="mk">BUILT WITH</div><div class="mv" id="modalMetaStack"></div></div>
+    </div>
+    <a href="#" target="_blank" rel="noopener" class="btn btn-primary" id="modalLink" style="width:100%; justify-content:center;">
+      Open on Play Store
+      <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+    </a>
+  </div>
+</div>
+
+<script>
+  /* =========================================================
+     APP DATA — replace this array with your real applications.
+     "link" should be the real Play Store URL for each app.
+  ========================================================== */
+  const apps = [
+    {
+      name: "[Add App Name]",
+      category: "Category",
+      mono: "?",
+      colorA: "var(--red)",
+      desc: "Replace this card with a real app — name, description, and Play Store link all live in the apps array in the code.",
+      stack: "Front-End · Back-End",
+      link: "#"
+    },
+    {
+      name: "[Add App Name]",
+      category: "Category",
+      mono: "?",
+      colorA: "var(--ink)",
+      desc: "Replace this card with a real app — name, description, and Play Store link all live in the apps array in the code.",
+      stack: "Front-End · Back-End",
+      link: "#"
+    },
+    {
+      name: "[Add App Name]",
+      category: "Category",
+      mono: "?",
+      colorA: "var(--red)",
+      desc: "Replace this card with a real app — name, description, and Play Store link all live in the apps array in the code.",
+      stack: "Front-End · Back-End",
+      link: "#"
+    }
+  ];
+
+  const appsGrid = document.getElementById('appsGrid');
+  apps.forEach((app, i) => {
+    const card = document.createElement('button');
+    card.className = 'app-card';
+    card.innerHTML = `
+      <div class="app-top">
+        <div class="app-mono" style="background:color-mix(in srgb, ${app.colorA} 14%, transparent); color:${app.colorA};">${app.mono}</div>
+        <div>
+          <h3>${app.name}</h3>
+          <div class="app-cat">${app.category}</div>
+        </div>
+      </div>
+      <p class="app-desc">${app.desc}</p>
+      <span class="app-open">View details
+        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+      </span>
+    `;
+    card.addEventListener('click', () => openModal(i));
+    appsGrid.appendChild(card);
+  });
+
+  const modalBackdrop = document.getElementById('modalBackdrop');
+  function openModal(i){
+    const app = apps[i];
+    document.getElementById('modalMono').style.background = `color-mix(in srgb, ${app.colorA} 14%, transparent)`;
+    document.getElementById('modalMono').style.color = app.colorA;
+    document.getElementById('modalMono').textContent = app.mono;
+    document.getElementById('modalName').textContent = app.name;
+    document.getElementById('modalCat').textContent = app.category;
+    document.getElementById('modalDesc').textContent = app.desc;
+    document.getElementById('modalMetaCat').textContent = app.category;
+    document.getElementById('modalMetaStack').textContent = app.stack;
+    document.getElementById('modalLink').href = app.link;
+    modalBackdrop.classList.add('open');
+  }
+  document.getElementById('modalClose').addEventListener('click', () => modalBackdrop.classList.remove('open'));
+  modalBackdrop.addEventListener('click', (e) => { if(e.target === modalBackdrop) modalBackdrop.classList.remove('open'); });
+
+  /* ===== Development Strategy accordion ===== */
+  const strategy = [
+    { title: "Planning Stage", body: "We research our place in the market and competitors' apps to get a feel for what we need out of an app. We do this in two ways: business analysis and mobile strategy." },
+    { title: "System Design", body: "Here we decide on the tech products needed and create a detailed plan to keep the project on track." },
+    { title: "Prototyping", body: "A visual representation of the future app begins to emerge — used to correct any misconceptions about the product or company before development starts.", list: ["Sketch of the app", "Create wireframes", "Clickable prototype", "Create app skins"] },
+    { title: "Development", body: "Mobile app development is usually made of two parts: development of the front end, and development of the back end, which includes the API and business logic." },
+    { title: "Quality Assurance", body: "Before anything is released for customers to use, we confirm it works properly and provides real benefit to clients — this is the stage where that gets verified." },
+    { title: "Publishing", body: "In the final stage of the development cycle, we confirm the app is running properly, then publish it on the Play Store." },
+    { title: "Maintenance", body: "Continuing infrastructure support for the app, managed through an administration panel to ensure it keeps running smoothly." }
+  ];
+  const strategyList = document.getElementById('strategyList');
+  strategy.forEach((s, i) => {
+    const item = document.createElement('div');
+    item.className = 'strategy-item';
+    const listHtml = s.list ? `<ul>${s.list.map(l => `<li>${l}</li>`).join('')}</ul>` : '';
+    item.innerHTML = `
+      <button class="strategy-head">
+        <span class="strategy-num">0${i+1}</span>
+        <span class="strategy-title">${s.title}</span>
+        <svg class="strategy-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      </button>
+      <div class="strategy-body"><div class="strategy-body-inner"><p>${s.body}</p>${listHtml}</div></div>
+    `;
+    item.querySelector('.strategy-head').addEventListener('click', () => {
+      const wasOpen = item.classList.contains('open');
+      document.querySelectorAll('.strategy-item').forEach(el => el.classList.remove('open'));
+      if (!wasOpen) item.classList.add('open');
+    });
+    strategyList.appendChild(item);
+  });
+
+  /* ===== Mobile nav ===== */
+  const burgerBtn = document.getElementById('burgerBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  burgerBtn.addEventListener('click', () => mobileMenu.classList.toggle('open'));
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.remove('open')));
+
+  /* ===== About tabs ===== */
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  /* ===== Reveal on scroll ===== */
+  const revealEls = document.querySelectorAll('.reveal');
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('is-visible'); });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => revealObserver.observe(el));
+
+  /* ===== Pipeline rail + progress bar ===== */
+  const sections = ['home','about','strategy','services','apps','mission','contact'].map(id => document.getElementById(id));
+  const pipelineNodes = document.querySelectorAll('.pipeline-node');
+  pipelineNodes.forEach(node => {
+    node.addEventListener('click', () => {
+      document.getElementById(node.dataset.target).scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+  const sectionObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        pipelineNodes.forEach(n => n.classList.toggle('active', n.dataset.target === entry.target.id));
+      }
+    });
+  }, { threshold: 0.4 });
+  sections.forEach(s => sectionObserver.observe(s));
+
+  const progressRail = document.getElementById('progressRail');
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement;
+    const pct = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
+    progressRail.style.width = pct + '%';
+  });
+
+  /* ===== Terminal typewriter ===== */
+  const terminalLines = [
+    { type:'prompt', text:'$ anz-solutions status' },
+    { type:'out', text:'stages: planning, design, prototyping, development, QA, publishing, maintenance' },
+    { type:'prompt', text:'$ anz-solutions publish --app "ClientApp"' },
+    { type:'out', text:'running quality assurance...' },
+    { type:'ok', text:'build complete — published to Play Store' }
+  ];
+  const terminalBody = document.getElementById('terminalBody');
+  let lineIndex = 0;
+  function typeLine(){
+    if (lineIndex >= terminalLines.length){
+      const caret = document.createElement('span');
+      caret.className = 'caret';
+      terminalBody.appendChild(caret);
+      return;
+    }
+    const line = terminalLines[lineIndex];
+    const p = document.createElement('div');
+    p.className = line.type;
+    terminalBody.appendChild(p);
+    let i = 0;
+    const speed = line.type === 'prompt' ? 30 : 12;
+    const typer = setInterval(() => {
+      p.textContent = line.text.slice(0, i + 1);
+      i++;
+      if (i >= line.text.length){
+        clearInterval(typer);
+        lineIndex++;
+        setTimeout(typeLine, 260);
+      }
+    }, speed);
+  }
+  const heroObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting){ typeLine(); heroObserver.disconnect(); }
+    });
+  }, { threshold: 0.3 });
+  heroObserver.observe(document.getElementById('home'));
+
+  /* ===== Contact form — delivers live via FormSubmit, no backend needed ===== */
+  document.getElementById('contactForm').addEventListener('submit', function(){
+    document.getElementById('formStatus').textContent = 'Sending...';
+    // Form posts to FormSubmit and redirects; no preventDefault here on purpose.
+  });
+
+  /* ===== Privacy Policy placeholder notice ===== */
+  document.getElementById('privacyLink').addEventListener('click', function(e){
+    e.preventDefault();
+    alert('Add your Privacy Policy text, then point this link at that page.');
+  });
+
+  /* ===== Theme toggle (light/dark) =====
+     Initial theme is set by the blocking script in <head>, based on system
+     preference. If this page is running inside an environment that exposes
+     window.storage (e.g. a Claude.ai artifact), the chosen theme is saved
+     per-user and restored on the next visit. Outside that environment the
+     toggle still works, it just resets to system preference on reload —
+     swap in localStorage.setItem/getItem here if you want that to persist
+     on a real deployed site instead.
+  ========================================================== */
+  const themeToggle = document.getElementById('themeToggle');
+  const root = document.documentElement;
+
+  (async function restoreSavedTheme(){
+    try{
+      if (window.storage && window.storage.get){
+        const saved = await window.storage.get('anz-theme', false);
+        if (saved && saved.value){ root.setAttribute('data-theme', saved.value); }
+      }
+    }catch(e){ /* no saved preference yet, or storage unavailable — keep system default */ }
+  })();
+
+  themeToggle.addEventListener('click', () => {
+    const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try{
+      if (window.storage && window.storage.set){ window.storage.set('anz-theme', next, false); }
+    }catch(e){ /* best effort only */ }
+  });
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
