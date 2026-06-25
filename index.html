@@ -260,16 +260,17 @@
   .chip{ font-family:var(--font-mono); font-size:12.5px; border:1px solid var(--border); border-radius:100px; padding:7px 14px; color:var(--text-muted); }
 
   /* ============ DEVELOPMENT STRATEGY (accordion) ============ */
-  .strategy-list{ border-top:1px solid var(--border); }
-  .strategy-item{ border-bottom:1px solid var(--border); }
-  .strategy-head{ width:100%; display:flex; align-items:center; gap:22px; padding:24px 4px; background:none; border:none; text-align:left; }
+  .strategy-list{ border-top:1px solid var(--border); border-radius:var(--radius); overflow:hidden; }
+  .strategy-item{ border-bottom:1px solid var(--border); background:var(--surface); transition:background .2s; }
+  .strategy-head{ width:100%; display:flex; align-items:center; gap:22px; padding:24px 20px; background:none; border:none; text-align:left; color:var(--text); cursor:pointer; }
+  .strategy-head:hover{ background:var(--surface-2); }
   .strategy-num{ font-family:var(--font-mono); font-size:13px; color:var(--red); flex-shrink:0; width:28px; }
-  .strategy-title{ font-family:var(--font-display); font-weight:600; font-size:18px; flex:1; }
+  .strategy-title{ font-family:var(--font-display); font-weight:700; font-size:18px; flex:1; color:var(--text); }
   .strategy-plus{ width:22px; height:22px; flex-shrink:0; position:relative; color:var(--text-faint); transition:transform .3s var(--ease); }
   .strategy-item.open .strategy-plus{ transform:rotate(45deg); color:var(--red); }
   .strategy-body{ max-height:0; overflow:hidden; transition:max-height .4s var(--ease); }
   .strategy-item.open .strategy-body{ max-height:260px; }
-  .strategy-body-inner{ padding:0 4px 26px 50px; color:var(--text-muted); font-size:15px; }
+  .strategy-body-inner{ padding:0 20px 26px 66px; color:var(--text-muted); font-size:15px; }
   .strategy-body-inner ul{ margin-top:10px; }
   .strategy-body-inner li{ position:relative; padding-left:16px; margin-bottom:6px; font-size:14px; }
   .strategy-body-inner li::before{ content:""; position:absolute; left:0; top:9px; width:5px; height:5px; border-radius:50%; background:var(--red); }
@@ -450,7 +451,7 @@
           <a href="#contact" class="btn btn-ghost">Start a project</a>
         </div>
         <div class="hero-stats">
-          <div class="hero-stat"><div class="num"><span class="accent">+</span>12</div><div class="lbl">Apps Shipped</div></div>
+          <div class="hero-stat"><div class="num"><span class="accent">+</span>2</div><div class="lbl">Apps on Play Store</div></div>
           <div class="hero-stat"><div class="num">100<span class="accent">%</span></div><div class="lbl">Launched to Production</div></div>
           <div class="hero-stat"><div class="num">7</div><div class="lbl">Stage Build Process</div></div>
         </div>
@@ -568,7 +569,6 @@
         <h2>Live on the Play Store.</h2>
         <p>Tap any application to read what it does. Each one links through to its real Play Store listing.</p>
       </div>
-      <div class="apps-note reveal"><strong>Placeholder content:</strong> the three cards below are examples only. Send over your real app names, descriptions, and Play Store links and these will be swapped in.</div>
       <div class="apps-grid reveal" id="appsGrid"></div>
     </div>
   </section>
@@ -745,31 +745,22 @@
   ========================================================== */
   const apps = [
     {
-      name: "[Add App Name]",
-      category: "Category",
-      mono: "?",
+      name: "Qibla & Mosque Finder Pro",
+      category: "Lifestyle",
+      mono: "QM",
       colorA: "var(--red)",
-      desc: "Replace this card with a real app — name, description, and Play Store link all live in the apps array in the code.",
-      stack: "Front-End · Back-End",
-      link: "#"
+      desc: "Find the accurate Qibla direction and locate nearby mosques with live Jamat times. Features a GPS-powered compass, favourite mosques, Jamaat time change alerts, and live mosque data — works anywhere in the world.",
+      stack: "Android · GPS & Sensors",
+      link: "https://play.google.com/store/apps/details?id=com.qibla360"
     },
     {
-      name: "[Add App Name]",
-      category: "Category",
-      mono: "?",
+      name: "Prayer Times & Azan Alarm",
+      category: "Lifestyle",
+      mono: "PT",
       colorA: "var(--ink)",
-      desc: "Replace this card with a real app — name, description, and Play Store link all live in the apps array in the code.",
-      stack: "Front-End · Back-End",
-      link: "#"
-    },
-    {
-      name: "[Add App Name]",
-      category: "Category",
-      mono: "?",
-      colorA: "var(--red)",
-      desc: "Replace this card with a real app — name, description, and Play Store link all live in the apps array in the code.",
-      stack: "Front-End · Back-End",
-      link: "#"
+      desc: "Stay connected with your daily prayers — accurate Fajr, Dhuhr, Asr, Maghrib and Isha times based on your location, with Azan reminders, a built-in Qibla compass, Hijri calendar, Sehri & Iftar timings, and daily duas.",
+      stack: "Android · GPS & Location",
+      link: "https://play.google.com/store/apps/details?id=com.prayer.time.reminder"
     }
   ];
 
